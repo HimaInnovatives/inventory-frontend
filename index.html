@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Inventory Panel</title>
+    <style>
+        /* Modern Classic CSS Reset & Variables */
+        :root {
+            --primary-color: #0f172a;
+            /* Sleek Deep Slate */
+            --accent-color: #2563eb;
+            /* Tech Blue */
+            --bg-color: #f8fafc;
+            /* Premium Minimalist Gray */
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            line-height: 1.5;
+        }
+
+        /* Luxury Header Styling */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.1);
+        }
+
+        header h1 {
+            color: #ffffff;
+            margin: 0;
+            font-size: 28px;
+            letter-spacing: -0.5px;
+            font-weight: 700;
+        }
+
+        header p {
+            color: #94a3b8;
+            margin: 8px 0 0 0;
+            font-size: 14px;
+        }
+
+        /* Classic Floating Card Component */
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+            margin-bottom: 30px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 20px -3px rgba(15, 23, 42, 0.06);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-top: 0;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Modernized Input and Action Forms Layout */
+        .form-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 14px 16px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            color: var(--text-main);
+            background-color: #ffffff;
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        button {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border: none;
+            padding: 14px 24px;
+            font-size: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 12px -2px rgba(37, 99, 235, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* Premium Minimalist Data Tables */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 10px;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: #475569;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 14px 16px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        th:first-child {
+            border-top-left-radius: 6px;
+        }
+
+        th:last-child {
+            border-top-right-radius: 6px;
+        }
+
+        td {
+            padding: 16px;
+            font-size: 15px;
+            border-bottom: 1px solid #f1f5f9;
+            color: #334155;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: #f8fafc;
+            color: var(--accent-color);
+            font-weight: 500;
+            transition: all 0.15s;
+        }
+
+        .badge {
+            background-color: #eff6ff;
+            color: var(--accent-color);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Professional Luxury Header Block -->
+    <header>
+        <h1>Enterprise Inventory Dashboard</h1>
+        <p>Warehouse Management System • Connected Live Database Track</p>
+    </header>
+
+    <!-- Premium Registration Card Form -->
+    <div class="card">
+        <div class="card-title">📦 Permanent Storage Registration</div>
+        <div class="form-group">
+            <input type="text" placeholder="Enter product name (e.g., Core Switch, Graphics Card)...">
+            <button>Save Product</button>
+        </div>
+    </div>
+
+    <!-- Premium Data Grid Ledger Card Table -->
+    <div class="card">
+        <div class="card-title">📋 Current Warehouse Data Grid Records</div>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 25%;">Tracking ID</th>
+                    <th>Stored Product Name</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="badge">#0001</span></td>
+                    <td>Enterprise Laptop</td>
+                </tr>
+                <tr>
+                    <td><span class="badge">#0002</span></td>
+                    <td>Smart Watch</td>
+                </tr>
+                <tr>
+                    <td><span class="badge">#0003</span></td>
+                    <td>Hats</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <script>
+        function saveProduct() {
+            // 1. Grab the text from your input box
+            const inputField = document.querySelector('input[type="text"]');
+            const productName = inputField.value.trim();
+
+            if (productName === "") {
+                alert("Please enter a valid product name!");
+                return;
+            }
+
+            // 2. Clear the input box for the next item
+            inputField.value = "";
+
+            // 3. Temporarily add it to your visual table layout to show it works!
+            const tableBody = document.querySelector('tbody');
+            const newRow = document.createElement('tr');
+            const nextId = tableBody.children.length + 1;
+
+            newRow.innerHTML = `
+                    <td><span class="badge">#000${nextId}</span></td>
+                    <td>${productName}</td>
+                `;
+            tableBody.appendChild(newRow);
+
+            alert("✨ Sent to Pipeline: " + productName);
+        }
+
+        // Attach the script to your button click event
+        document.querySelector('button').addEventListener('click', saveProduct);
+    </script>
+
+</body>
+
+</html>

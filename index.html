@@ -226,8 +226,7 @@
         </table>
     </div>
     <script>
-        function saveProduct() {
-            // 1. Grab the text from your input box
+        async function saveProduct() {
             const inputField = document.querySelector('input[type="text"]');
             const productName = inputField.value.trim();
 
@@ -236,26 +235,43 @@
                 return;
             }
 
-            // 2. Clear the input box for the next item
-            inputField.value = "";
+            try {
+                // 🚀 SEND DATA OVER THE NETWORK BRIDGE TO PORT 8080!
+                const response = await fetch('http://localhost:8080/api/items', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'text/plain'
+                    },
+                    body: productName
+                });
 
-            // 3. Temporarily add it to your visual table layout to show it works!
-            const tableBody = document.querySelector('tbody');
-            const newRow = document.createElement('tr');
-            const nextId = tableBody.children.length + 1;
+                if (response.ok) {
+                    // Dynamically append the saved item onto our visual grid
+                    const tableBody = document.querySelector('tbody');
+                    const newRow = document.createElement('tr');
+                    const nextId = tableBody.children.length + 1;
 
-            newRow.innerHTML = `
-                    <td><span class="badge">#000${nextId}</span></td>
-                    <td>${productName}</td>
-                `;
-            tableBody.appendChild(newRow);
+                    newRow.innerHTML = `
+                            <td><span class="badge">#000${nextId}</span></td>
+                            <td>${productName}</td>
+                        `;
+                    tableBody.appendChild(newRow);
 
-            alert("✨ Sent to Pipeline: " + productName);
+                    // Clear the input field box cleanly
+                    inputField.value = "";
+                    alert("✨ Successfully saved permanently inside PostgreSQL via Java Pipeline!");
+                } else {
+                    alert("Network error: Server rejected the payload.");
+                }
+            } catch (error) {
+                alert("Connection failed! Make sure your Java Backend Server is running.");
+            }
         }
 
-        // Attach the script to your button click event
+        // Bind click trigger logic straight onto our custom button
         document.querySelector('button').addEventListener('click', saveProduct);
     </script>
+   
 
 </body>
 
